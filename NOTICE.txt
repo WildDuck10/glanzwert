@@ -1,0 +1,3 @@
+Tesseract.js 6.0.1 and Tesseract.js-core 6.0.0 (Project Naptha, Tesseract contributors)
+Tesseract language data from @tesseract.js-data, 4.0.0_best_int (eng, deu, jpn)
+Apache License 2.0, see APACHE.txt.

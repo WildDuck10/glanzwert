@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glanzwert – Was ist deine Pokémon-Karte wert?</title>
+<meta name="description" content="Pokémon-Karten scannen, Preis von heute und vor einem Monat vergleichen, PSA-10-Wert sehen und Sammlung speichern.">
+<meta name="theme-color" content="#A6EFEC">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glanzwert"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{if(JSON.parse(localStorage.getItem('volt-dark')))document.documentElement.classList.add('dark')}catch{}</script>
+<script src="tess.js" defer></script><script src="logic.js" defer></script><script src="prices.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div id="foil" aria-hidden="true"><div></div></div>
+<header class="wrap">
+<a href="#scanner" class="brand"><img src="mark.svg" alt="" width="25" height="30">Glanzwert</a>
+<nav aria-label="Hauptmenü">
+<button id="home" class="active"><i data-i="home"></i><span>Entdecken</span></button>
+<button id="tabscan"><i data-i="scan"></i><span>Scannen</span></button>
+<button id="binder"><i data-i="stack"></i><span>Sammlung</span><small id="count" hidden></small></button>
+</nav>
+<div class="tools"><button id="mode" aria-label="Farbschema wechseln"><i data-i="moon"></i></button><button id="settings" aria-label="Einstellungen"><i data-i="gear"></i></button></div>
+</header>
+
+<div id="top" class="wrap">
+<section id="scanner" class="intro">
+<h1>Lass deine Karten glänzen</h1>
+<div class="actions"><button id="camera" class="primary"><i data-i="camera"></i>Karte scannen</button><button id="upload" class="secondary"><i data-i="upload"></i>Foto wählen</button></div>
+</section>
+
+<section id="library" class="glass vault" hidden>
+<h1>Meine Sammlung</h1>
+<p id="stat"></p>
+<strong id="total"></strong>
+<p id="moved"></p>
+<div id="vaultchart"></div>
+<p id="vaultnote"></p>
+</section>
+
+<form id="searchbar" class="glass" role="search"><i data-i="search"></i><input id="query" type="search" placeholder="Karte suchen" aria-label="Kartenname oder Nummer" autocomplete="off" enterkeyhint="search">
+<div class="language"><select id="lang" aria-label="Kartensprache"><option value="de">Deutsch</option><option value="en">Englisch</option><option value="ja">Japanisch</option></select></div></form>
+
+<section id="show" aria-label="Beliebte Karten im Blick" hidden></section>
+</div>
+
+<main class="wrap">
+<section id="recent" hidden><div class="heading"><h2>Zuletzt angesehen</h2><button id="forget" class="link">Leeren</button></div><div id="strip"></div></section>
+
+<div class="heading"><h2 id="heading">Karten entdecken</h2>
+<div id="filters" class="glass"><button class="selected" data-set="">Beliebt</button><button data-set="30th">30 Jahre</button><button data-set="sv03.5">151</button></div>
+<div id="sorting" hidden><label>Sortieren <select id="sort" aria-label="Sortieren"><option value="new">Neueste zuerst</option><option value="value">Höchster Wert</option><option value="up">Größter Anstieg</option><option value="down">Größter Rückgang</option><option value="psa">Höchster PSA-10-Wert</option><option value="name">Name</option></select></label><button id="refresh" class="link"><i data-i="refresh"></i>Preise aktualisieren</button></div></div>
+<div id="status" role="status" hidden></div>
+<div id="grid"></div><button hidden id="more" class="secondary">Mehr anzeigen</button>
+</main>
+
+<footer class="wrap"><p>Glanzwert ist ein unabhängiges Fanprojekt. <button id="help" class="link">So funktioniert’s</button></p><p>Karten und Bilder: <a href="https://tcgdex.dev/de" target="_blank" rel="noopener">TCGdex</a>, weitere Bilder: CardDex. Preise: Cardmarket über TCGdex und <a href="https://carddex.dev" target="_blank" rel="noopener">CardDex</a>. PSA 10: <a href="https://www.pokeinvest.io" target="_blank" rel="noopener">Prices by PokeInvest</a>.</p></footer>
+
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="take" accept="image/*" capture="environment" hidden><input type="file" id="restore" accept="application/json,.json" hidden>
+<dialog id="modal" aria-labelledby="title"><div class="top"><h2 id="title" tabindex="-1" autofocus></h2><button id="close" aria-label="Schließen"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
